@@ -26,7 +26,7 @@ window.PILLARS = [
     link: "websites.html", linkLabel: "All websites" },
   { id: "api", title: "Automation & APIs", kicker: "Automation expert",
     text: "End-to-end automations that run the business on their own: lead follow-up, alerts, order flags and syncs between CRMs, EHRs, accounting and order systems.",
-    points: ["Triggers, scheduled jobs and workflows", "REST APIs, webhooks, Zapier and Make", "Self-healing syncs with error handling"],
+    points: ["AI assistants with human hand-off", "Triggers, scheduled jobs and workflows", "REST APIs, webhooks, Zapier and Make", "Self-healing syncs with error handling"],
     link: "systems.html#api", linkLabel: "See an integration" }
 ];
 
@@ -56,6 +56,9 @@ window.WEBSITES = [
   { id: "northport", title: "Northport Wellness × Mino", client: "Practice partner", shot: "assets/site-8.webp", kind: "salesforce", kindLabel: "Practice partner portal",
     blurb: "A portal where a wellness practice sets its own prices, invoices patients and has products shipped to their door.",
     tools: ["Experience Cloud", "Pricing & invoicing", "Video hero"] },
+  { id: "marino", title: "The Marino Method × Mino", client: "Wellness practice partner", shot: "assets/site-9.webp", kind: "salesforce", kindLabel: "Partner site + portal",
+    blurb: "A dark, editorial site for a wellness practice, with product and order pages, and a private portal where the partner invoices from their own price list.",
+    tools: ["Experience Cloud", "Partner portal", "Custom pricing"] },
   { id: "wegotu", title: "We Got U", client: "Full-service marketing agency", shot: "assets/web-wegotu.webp", kind: "ghl", kindLabel: "Agency website + funnels",
     blurb: "GoHighLevel website, funnels and lead-to-booking automation for a full-service marketing agency.",
     tools: ["GoHighLevel", "Funnels", "Calendars"] },
@@ -151,9 +154,9 @@ window.ENGAGEMENTS = [
     result: "GoHighLevel and the platform's other tools working from the same synced data." },
   { role: "Salesforce Developer & Systems Specialist", org: "Mino", when: "2026 – Present",
     scope: "Salesforce build-out for a physician-led telehealth clinic in New York: the move onto Salesforce, partner websites and portals, integrations and day-to-day automation.",
-    did: ["Led the move onto Salesforce: planned the cutover, trained the team and handled go-live week.", "Designed and launched co-branded partner websites and portals on Experience Cloud, plus the company site and campaign pages.", "Built API integrations with the EHR, phone system, online store and fulfillment partner, and automated lead follow-up, order flags and texting rules.", "Built a self-cleaning task queue and email alerts for the concierge team, plus a Do Not Disturb setting that every automatic text and email respects."],
-    tools: ["Salesforce", "Apex", "Experience Cloud", "Flows", "REST APIs", "Zapier"],
-    result: "One Salesforce org running intake, partners, orders and follow-up, with every change tested in a sandbox first." },
+    did: ["Led the move onto Salesforce: planned the cutover, trained the team and handled go-live week.", "Designed and launched co-branded partner websites and portals on Experience Cloud, plus the company site and campaign pages.", "Built API integrations with the EHR, phone system, online store and fulfillment partner, and automated lead follow-up, order flags and texting rules.", "Connected an AI assistant that answers patient texts and hands off to the care team, and built a phone and texting panel inside Salesforce on Twilio.", "Automated refill invoicing, with checks that hold anything unusual for a person to review.", "Built a self-cleaning task queue and email alerts for the concierge team, plus a Do Not Disturb setting that every automatic text and email respects."],
+    tools: ["Salesforce", "Apex", "Experience Cloud", "Flows", "REST APIs", "Twilio", "Intercom Fin", "Zapier"],
+    result: "One Salesforce org running intake, partners, calls, texts, invoicing, orders and follow-up." },
   { role: "Operations & Finance Administrator", finance: true, org: "Bermuda Bulk Gases", when: "Mar 2025 – Sep 2026",
     scope: "Day-to-day finance operations for a bulk-gas distributor: AP, bank reconciliation, procurement and reporting on Zoho Books and Google Sheets, plus GoHighLevel administration.",
     did: ["Owned the full AP cycle: invoice intake, GL coding, approval routing and scheduled vendor payments, reconciled every month-end.", "Ran monthly bank reconciliations, cleared discrepancies and aged items, and kept audit-ready documentation.", "Managed the vendor lifecycle: onboarding, W-9 and payment details, PO tracking and payment-status updates."],
@@ -243,20 +246,137 @@ window.CATEGORIES = [
 
 window.CASES = [
   {
+    id: "invoice-automation",
+    repo: true,
+    title: "Refill and invoice automation",
+    kicker: "Scheduled Apex · billing",
+    summary: "Refill invoices that draft, check and send themselves, and stop for a person whenever something looks unusual.",
+    categories: ["automation", "salesforce"],
+    released: "2026-12-15",
+    status: "Live",
+    role: "Developer — rules, build, rollout",
+    timeline: "Nov – Dec 2026",
+    org: "Mino, telehealth clinic (production org)",
+    stack: ["Scheduled Apex", "Apex triggers", "Queueable jobs", "Invoice builder", "SMS"],
+    metrics: [
+      { value: "8 AM", label: "ET, refill drafts are created" },
+      { value: "3 PM", label: "ET, checked refills start sending" },
+      { value: "$0", label: "invoices always wait for review" }
+    ],
+    problem: "Invoices were built by hand, one at a time. Refills, member pricing and supply kits each had their own rules, so the work was slow and easy to get wrong.",
+    approach: [
+      "Wrote down the billing team's rules and agreed on which invoices are safe to send without a person.",
+      "Let a refill send itself only when its items, quantities and prices match the last paid order.",
+      "Left a window between drafting and sending so the billing team can review first.",
+      "Held invoices with a $0 total or missing contact details, and paused new ones while an earlier invoice is unpaid."
+    ],
+    build: [
+      { type: "Apex", name: "Auto-send job with the matching and hold rules" },
+      { type: "Apex", name: "Member pricing in the invoice builder" },
+      { type: "Trigger", name: "Order errors become a task with the reason" },
+      { type: "Trigger", name: "Text with a pay link when a card is declined" },
+      { type: "Email", name: "Daily billing summary: drafts, unpaid invoices and errors" }
+    ],
+    outcome: [
+      "Routine refills go out without anyone building the invoice.",
+      "Billing reviews the exceptions instead of every invoice.",
+      "Member pricing is applied by the builder, not from memory."
+    ],
+    lesson: "Automate the sending last. The rules for when not to send matter more than the send itself."
+  },
+  {
+    id: "ai-concierge",
+    repo: true,
+    title: "AI texting concierge",
+    kicker: "AI agent · SMS · Apex",
+    summary: "An AI assistant that answers patient texts and voicemails from approved answers and the patient's own record, then hands off to a person when it should.",
+    categories: ["integrations", "automation", "salesforce"],
+    released: "2026-12-11",
+    status: "Live",
+    role: "Developer — integration, rules, testing",
+    timeline: "Nov – Dec 2026",
+    org: "Mino, telehealth clinic (production org)",
+    stack: ["Intercom Fin", "Apex", "REST API", "Twilio", "Platform events"],
+    metrics: [
+      { value: "49", label: "reviewed Q&As behind its answers" },
+      { value: "5 min", label: "for the team to reply first" },
+      { value: "8–8", label: "ET answering hours" }
+    ],
+    problem: "Patients text at all hours with the same questions about orders, visits and invoices. The care team couldn't get to every one quickly, and a generic chatbot wouldn't know the patient or when to stay quiet.",
+    approach: [
+      "Started with new patients only, then opened it to existing patients after testing.",
+      "Gave it approved answers, plus the patient's conversation history, latest order, invoice and visits.",
+      "Gave the team five minutes to answer existing patients before the assistant steps in.",
+      "Kept it out of conversations a person is already handling, and tagged the team instead."
+    ],
+    build: [
+      { type: "Apex", name: "Connection between Salesforce texting and the AI agent" },
+      { type: "Apex", name: "Order, invoice and visit context for each reply" },
+      { type: "Rules", name: "Hand-off to the right person for visit changes, billing and late orders" },
+      { type: "Apex", name: "Unknown texters and voicemail callers become new leads" },
+      { type: "Filter", name: "Checks that stop off-script replies before they are sent" }
+    ],
+    outcome: [
+      "Common questions get an answer during the day without waiting for a free teammate.",
+      "\"Where is my order\" is answered from the patient's latest paid order.",
+      "Every hand-off leaves a task, and one teammate's reply closes it for everyone."
+    ],
+    lesson: "The hard part of an AI assistant isn't getting it to answer. It's teaching it when to stay quiet."
+  },
+  {
+    id: "phone-panel",
+    repo: true,
+    title: "Phone and texting inside Salesforce",
+    kicker: "Twilio · voice, SMS, picture texts",
+    summary: "A phone panel in the Salesforce bottom bar where the team calls and texts patients from the clinic's toll-free number, with everything saved on the patient.",
+    categories: ["integrations", "salesforce"],
+    released: "2026-12-09",
+    status: "Live",
+    role: "Developer — design, build, migration",
+    timeline: "Nov – Dec 2026",
+    org: "Mino, telehealth clinic (production org)",
+    stack: ["Twilio Voice", "Twilio Messaging", "Apex", "Utility bar", "Webhooks"],
+    metrics: [
+      { value: "1", label: "panel for calls, texts and voicemail" },
+      { value: "Every", label: "call and text filed on the patient" },
+      { value: "0", label: "separate phone apps in Salesforce" }
+    ],
+    problem: "Calls and texts lived in a separate phone system, so the team switched between tools and it wasn't always clear who had said what to a patient.",
+    approach: [
+      "Moved the clinic's texting to its toll-free number on Twilio, including carrier verification.",
+      "Built the panel around how the team works: find a patient by name, then call or text.",
+      "Made incoming calls ring for everyone with the panel open, then fall back to other lines and voicemail.",
+      "Handled the awkward cases, such as two patients who share one phone number."
+    ],
+    build: [
+      { type: "Panel", name: "Keypad, patient search, text inbox and threads" },
+      { type: "Voice", name: "Answer or decline, in-call notes and call recording" },
+      { type: "Messaging", name: "Two-way picture texts and file attachments" },
+      { type: "Voicemail", name: "Missed calls become a task with audio and transcript" },
+      { type: "Logging", name: "Sender's full name on every text, call and email" }
+    ],
+    outcome: [
+      "The team calls and texts without leaving the patient record.",
+      "Anyone can see who contacted a patient, when and what was said.",
+      "Missed calls turn into call-back tasks instead of a voicemail box to check."
+    ],
+    lesson: "People forgive a plain screen, but not a missing message. Logging came before looks."
+  },
+  {
     id: "partner-portals",
     repo: true,
     title: "Co-branded partner portals",
-    kicker: "Experience Cloud · 6 sites",
+    kicker: "Experience Cloud · 7 sites",
     summary: "A reusable portal template that let a telehealth clinic launch a branded landing page, intake form and patient flow for each new partner in days instead of weeks.",
     categories: ["portals", "salesforce"],
     released: "2026-10-27",
     status: "Live",
     role: "Lead developer — architecture, build, launch, documentation",
-    timeline: "Sep – Oct 2026",
+    timeline: "Sep – Nov 2026",
     org: "Mino, telehealth clinic (production org)",
     stack: ["Experience Cloud", "Lightning Web Components", "Apex", "Guest user sharing", "Custom domains / CDN", "Google Docs"],
     metrics: [
-      { value: "6", label: "partner sites launched" },
+      { value: "7", label: "partner sites launched" },
       { value: "1", label: "shared template behind all of them" },
       { value: "0", label: "code changes to brand a new partner" }
     ],
@@ -275,7 +395,7 @@ window.CASES = [
       { type: "Docs", name: "Step-by-step guide so the team can launch the next partner" }
     ],
     outcome: [
-      "Six partner sites live on one template, each with its own URL and branding.",
+      "Seven partner sites launched, each with its own URL and branding.",
       "Every intake lands in Salesforce tagged with its partner, so the team can see volume per partner.",
       "A written launch guide means a new partner no longer depends on one person."
     ],
@@ -286,36 +406,40 @@ window.CASES = [
     repo: true,
     title: "EHR to Salesforce sync",
     kicker: "REST API · scheduled Apex",
-    summary: "A two-way bridge between the clinic's electronic health record and Salesforce, so appointments and orders show up where the care team already works.",
+    summary: "A two-way bridge between the clinic's electronic health record and Salesforce, so patients, appointments and orders match in both places without retyping.",
     categories: ["integrations", "salesforce"],
     released: "2026-10-28",
     status: "Live",
     role: "Developer — API design, build, testing",
-    timeline: "Oct 2026",
+    timeline: "Oct – Dec 2026",
     org: "Mino, telehealth clinic (production org)",
     stack: ["Apex", "REST API", "Named Credentials", "Scheduled Apex", "Custom metadata"],
     metrics: [
-      { value: "30 min", label: "sync interval" },
+      { value: "15 min", label: "two-way patient sync interval" },
       { value: "0", label: "manual re-entry once live" },
-      { value: "733", label: "appointments synced, 358 patients matched" }
+      { value: "733", label: "appointments synced in the October launch" }
     ],
     problem: "Staff were copying appointment and order details by hand from the EHR into Salesforce. That was slow, and every copy was a chance for a typo in a patient record.",
     approach: [
       "Read the EHR API docs and mapped its patient, appointment and billing objects onto Salesforce fields.",
       "Stored credentials in Named Credentials so no secrets live in code.",
-      "Ran the sync as scheduled Apex twice an hour, with each run picking up only what changed.",
+      "Ran the first sync as scheduled Apex twice an hour, with each run picking up only what changed.",
+      "Extended it to patients in both directions: match the same person, fill in blanks only, and leave uncertain matches to the team.",
       "Built and tested everything in a sandbox before asking for a production key."
     ],
     build: [
       { type: "Apex", name: "API client with retry and error logging" },
-      { type: "Apex", name: "Scheduled sync jobs at :05 and :35 past the hour" },
+      { type: "Apex", name: "Scheduled appointment and order sync" },
+      { type: "Apex", name: "Two-way patient matching and chart creation, every 15 minutes" },
+      { type: "Apex", name: "Shipping notes written back to the provider's chart" },
       { type: "Metadata", name: "Product/SKU mapping table the team can edit without code" },
       { type: "Tests", name: "Mocked API tests covering success, timeout and bad data" }
     ],
     outcome: [
       "Appointments and orders sync automatically, tested in a sandbox first.",
       "Product mapping lives in configuration, so new SKUs don't need a deploy.",
-      "Running in production twice an hour, with refill checks every evening."
+      "New patients in Salesforce get a chart in the EHR, and new charts come back to Salesforce.",
+      "Providers see what was shipped without leaving the EHR."
     ],
     code: { lang: "Apex", title: "Paging through the EHR API", src: "// Follows the EHR's \"next\" links until every page is read.\npublic static List<Object> getAll(String path, Integer maxPages) {\n    List<Object> results = new List<Object>();\n    String next = path + (path.contains('?') ? '&' : '?') + 'limit=' + PAGE_SIZE;\n    Integer pages = 0;\n    while (next != null && pages < maxPages) {\n        Map<String, Object> page = get(next);   // Named Credential callout\n        List<Object> rows = (List<Object>) page.get('results');\n        if (rows != null) results.addAll(rows);\n        next = (String) page.get('next');\n        pages++;\n    }\n    return results;\n}" },
     lesson: "Sync jobs that hold locks on a class block deployments of that class. Pausing and restarting jobs became part of the deploy checklist."
@@ -368,11 +492,11 @@ window.CASES = [
     released: "2026-10-29",
     status: "Live",
     role: "Developer — form design, integration, QA",
-    timeline: "Oct 2026",
+    timeline: "Oct – Dec 2026",
     org: "Mino, telehealth clinic + partner sites",
-    stack: ["Salesforce Sites", "Visualforce", "Email-to-record", "WooCommerce", "GoDaddy forms"],
+    stack: ["Salesforce Sites", "Visualforce", "Email-to-record", "REST webhooks", "WooCommerce", "Referral Rock", "Easypromos"],
     metrics: [
-      { value: "4", label: "intake sources connected" },
+      { value: "6", label: "intake sources connected" },
       { value: "1", label: "patient object for all of them" },
       { value: "BAA", label: "signed before any health data flowed" }
     ],
@@ -387,12 +511,13 @@ window.CASES = [
       { type: "Site", name: "Branded intake forms hosted on Salesforce" },
       { type: "Email", name: "Email-to-record for forms that can only send email" },
       { type: "Webhook", name: "Store order to patient record" },
+      { type: "Webhook", name: "Referral program and contest sign-ups to tagged leads" },
       { type: "Apex", name: "Duplicate matching on email and phone" }
     ],
     outcome: [
       "Inquiries from every connected source land in one place.",
       "Each record shows which site it came from.",
-      "One source is still waiting on mail forwarding; the integration is built and ready."
+      "Referrals and contest entries arrive tagged, so campaigns can be measured."
     ],
     lesson: "An integration is only live when the data actually arrives. I test with a real submission end to end, not just the form."
   },
@@ -428,7 +553,7 @@ window.CASES = [
       { type: "Runbook", name: "Troubleshooting steps for failed texts" }
     ],
     outcome: [
-      "Patients only get texts between 9 AM and 7 PM ET.",
+      "Automatic shipping and invoice texts wait for the 9 AM to 7 PM ET window.",
       "The failed-text issue was fixed in a day once billing was identified.",
       "Switching the sending number is a config change, not a code change."
     ],
@@ -474,7 +599,7 @@ window.CASES = [
     id: "concierge-queue",
     title: "Concierge task queue and alerts",
     kicker: "Apex triggers · scheduled jobs · email",
-    summary: "A task list that closes finished work on its own, plus email alerts that tell the care team the moment a new patient or an overdue follow-up needs them.",
+    summary: "A task list that closes finished work on its own, plus email alerts that tell the care team when a new patient comes in.",
     categories: ["automation", "salesforce"],
     released: "2026-11-09",
     status: "Live",
@@ -514,7 +639,7 @@ window.CASES = [
     summary: "An automated report that collects every failed fulfillment order each weekday and puts it in front of the person who can fix it.",
     categories: ["automation", "integrations"],
     released: "2026-10-20",
-    status: "Live",
+    status: "Replaced",
     role: "Builder — workflow and mapping",
     timeline: "Oct 2026",
     org: "Mino, telehealth clinic + fulfillment partner",
@@ -537,7 +662,8 @@ window.CASES = [
     ],
     outcome: [
       "Failed orders are caught the same day.",
-      "The most common error is now prevented by the mapping table."
+      "The mapping table prevented the most common error.",
+      "Replaced in November 2026, when the clinic changed fulfillment partners: order errors now open a Salesforce task with the reason."
     ],
     lesson: "When an error says \"please choose an item\", the problem is usually the data, not the automation."
   }
@@ -554,7 +680,7 @@ window.SERVICES = [
     id: "build", title: "Salesforce development",
     blurb: "Custom objects, flows, Apex and Lightning components that fit how your team works.",
     deliverables: ["Data model and page layouts", "Record-triggered and scheduled flows", "Apex classes with tests", "Experience Cloud portals", "Sandbox to production deployment"],
-    timeline: "2–6 weeks", cases: ["lead-automation", "qr-tracking", "partner-portals"]
+    timeline: "2–6 weeks", cases: ["phone-panel", "invoice-automation", "partner-portals"]
   },
   {
     id: "ghl", title: "GoHighLevel systems",
@@ -571,8 +697,8 @@ window.SERVICES = [
   {
     id: "integrations", title: "API integrations",
     blurb: "Connect your CRM to your EHR, accounting, store, phone system or anything else with an API.",
-    deliverables: ["API mapping document", "Secure auth (Named Credentials, private apps)", "Webhooks and scheduled sync", "Zapier and Make with code steps", "Error logging and alerts", "Runbook for your team"],
-    timeline: "1–8 weeks", cases: ["ehr-sync", "intake-forms", "sms-guardrails"]
+    deliverables: ["API mapping document", "Secure auth (Named Credentials, private apps)", "Webhooks and scheduled sync", "Zapier and Make with code steps", "Phone, SMS and AI assistant integrations", "Error logging and alerts", "Runbook for your team"],
+    timeline: "1–8 weeks", cases: ["ai-concierge", "phone-panel", "ehr-sync"]
   },
   {
     id: "support", title: "Ongoing admin & support",
@@ -584,9 +710,9 @@ window.SERVICES = [
 
 window.SKILLS = [
   { group: "Salesforce", items: [
-    { name: "Apex", cases: ["ehr-sync", "lead-automation", "sms-guardrails", "partner-portals"] },
+    { name: "Apex", cases: ["ai-concierge", "phone-panel", "invoice-automation", "ehr-sync", "lead-automation", "sms-guardrails", "partner-portals"] },
     { name: "Flows", cases: ["lead-automation"] },
-    { name: "Triggers & scheduled jobs", cases: ["concierge-queue", "lead-automation"] },
+    { name: "Triggers & scheduled jobs", cases: ["invoice-automation", "concierge-queue", "lead-automation"] },
     { name: "Lightning Web Components", cases: ["partner-portals"] },
     { name: "Experience Cloud", cases: ["partner-portals", "qr-tracking"] },
     { name: "Visualforce", cases: ["qr-tracking", "intake-forms"] },
@@ -602,11 +728,12 @@ window.SKILLS = [
     { name: "A2P 10DLC & Trust Center", cases: [] }
   ]},
   { group: "API integrations", items: [
-    { name: "REST APIs", cases: ["ehr-sync"] },
-    { name: "Webhooks", cases: ["intake-forms"] },
+    { name: "REST APIs", cases: ["ehr-sync", "ai-concierge"] },
+    { name: "AI agents (Intercom Fin)", cases: ["ai-concierge"] },
+    { name: "Webhooks", cases: ["intake-forms", "phone-panel"] },
     { name: "Named Credentials", cases: ["ehr-sync"] },
     { name: "Zapier & Make (with code steps)", cases: ["order-error-report"] },
-    { name: "SMS / telephony APIs", cases: ["sms-guardrails"] },
+    { name: "Twilio voice & SMS APIs", cases: ["phone-panel", "sms-guardrails"] },
     { name: "NetSuite, Zoho & payment providers", cases: [] }
   ]},
   { group: "Web development", items: [

@@ -251,7 +251,7 @@
       const stack = ["Salesforce", "Apex", "Flows", "Experience Cloud", "GoHighLevel", "Zapier", "Make", "REST APIs", "Webhooks", "NetSuite", "QuickBooks", "Xero", "Zoho Books", "SAP S/4HANA", "Excel & VBA", "Power BI", "HTML/CSS/JS", "WordPress"];
       const row = stack.map(t => `<span>${esc(t)}</span>`).join("");
       document.getElementById("ticker").innerHTML = row + row;
-      document.getElementById("featured").innerHTML = ["ehr-sync", "partner-portals", "lead-automation"].map(id => caseCard(byId[id])).join("");
+      document.getElementById("featured").innerHTML = ["ai-concierge", "phone-panel", "invoice-automation"].map(id => caseCard(byId[id])).join("");
       apiFlow(document.getElementById("api-flow"));
     },
 
