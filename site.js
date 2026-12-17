@@ -304,6 +304,7 @@
             ${c.metrics.map(m => `<div class="figure"><b>${fill(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}
             <div class="figure"><b data-count="${c.stack.length}">${c.stack.length}</b><span>tools and platform features</span></div>
           </div>
+          ${(window.MOCKS || {})[c.id] ? `<figure class="mock reveal" role="group" aria-label="${esc(window.MOCKS[c.id].alt)}">${window.MOCKS[c.id].html}<figcaption>${esc(window.MOCKS[c.id].caption)} <span>${esc(window.MOCKS[c.id].note || "Recreated for this page with sample data.")}</span></figcaption></figure>` : ""}
           <div class="case-layout">
             <article class="case-main">
               <section class="reveal"><span class="eyebrow">The problem</span><h2>What wasn't working</h2><p>${esc(c.problem)}</p></section>
@@ -317,6 +318,7 @@
               ${c.code ? `<section class="reveal"><span class="eyebrow">Code · ${esc(c.code.lang)}</span><h2>${esc(c.code.title)}</h2><pre class="code-sample"><code>${esc(c.code.src)}</code></pre></section>` : ""}
               <section class="reveal"><span class="eyebrow">Outcome</span><h2>What changed</h2>
                 <ul>${c.outcome.map(o => `<li>${esc(o)}</li>`).join("")}</ul></section>
+              <section class="reveal case-cta"><h2>Have a similar problem?</h2><p>Tell me in a few lines. I usually reply within a few hours on US business days.</p><a class="btn btn-primary" href="contact.html">Tell me what's slowing you down <span class="arr">→</span></a></section>
               <section class="reveal"><span class="eyebrow">Lesson learned</span><p class="lesson">“${esc(c.lesson)}”</p></section>
             </article>
             <aside class="spec card" aria-label="Project details">
