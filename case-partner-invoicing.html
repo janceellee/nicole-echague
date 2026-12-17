@@ -20,15 +20,15 @@
 <meta property="og:image" content="https://janceellee.github.io/nicole-echague/assets/og/partner-invoicing.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600&display=swap">
-<link rel="stylesheet" href="styles.css?v=202612171200">
+<link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=202612171600">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Salesforce Partner Portal Invoicing and Price Books", "description": "Portals where partner practices invoice their own patients from their own price list, while the clinic keeps control of fulfillment and what each side earns.", "image": "https://janceellee.github.io/nicole-echague/assets/og/partner-invoicing.jpg", "datePublished": "2026-11-30", "author": {"@type": "Person", "name": "Nicole Echague", "url": "https://janceellee.github.io/nicole-echague/"}, "mainEntityOfPage": "https://janceellee.github.io/nicole-echague/case-partner-invoicing.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://janceellee.github.io/nicole-echague/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://janceellee.github.io/nicole-echague/work.html"}, {"@type": "ListItem", "position": 3, "name": "Partner pricing and invoicing", "item": "https://janceellee.github.io/nicole-echague/case-partner-invoicing.html"}]}]</script>
 </head>
 <body>
+<header class="site-header"></header>
 <main data-page="case" data-case="partner-invoicing"><div class="wrap"><div class="case-hero"><p><a href="work.html">Builds</a></p><h1>Partner pricing and invoicing</h1><p>Portals where partner practices invoice their own patients from their own price list, while the clinic keeps control of fulfillment and what each side earns.</p></div><article class="case-main"><h2>What wasn't working</h2><p>Partner practices wanted to set their own prices and invoice their own patients. The clinic still had to ship the orders and know how much of each payment belonged to whom.</p><h2>How I worked through it</h2><ol><li>Reused one invoice builder for every partner and moved the differences into settings.</li><li>Let partners start from their own price book instead of the clinic&#x27;s.</li><li>Recorded the partner&#x27;s share and the clinic&#x27;s share on the invoice itself, so payouts come from a report.</li><li>Added an optional review step, where a partner submits an invoice and the clinic sends it.</li></ol><h2>Components</h2><ul><li>LWC: Partner invoice builder with partner pricing</li><li>Apex: Revenue split saved on each invoice</li><li>Report: Partner payouts grouped by pay period</li><li>Setting: Submit-for-review step, switched on per partner</li><li>Apex: Supply kits added automatically when an order needs them</li></ul><h2>What changed</h2><ul><li>Partners prepare their own invoices without seeing other partners&#x27; patients or prices.</li><li>Payout totals come from the invoices instead of a separate spreadsheet.</li><li>A new partner&#x27;s pricing rules are a setup task, not a rebuild.</li></ul><h2>Lesson learned</h2><p>When money is shared, save the split on the invoice when it happens. Working it out later from prices that have since changed doesn&#x27;t hold up.</p><h2>Stack</h2><p>Experience Cloud, Lightning Web Components, Apex, Price books, Reports &amp; dashboards</p></article></div></main>
-<script src="data.js?v=202612171200"></script>
-<script src="site.js?v=202612171200"></script>
+<script src="data.js?v=202612171600"></script>
+<script src="site.js?v=202612171600"></script>
 </body>
 </html>
