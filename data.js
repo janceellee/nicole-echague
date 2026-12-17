@@ -7,6 +7,8 @@ window.SITE = {
   location: "Philippines",
   upwork: "upwork.com/freelancers/nicolejancellee",
   github: "github.com/janceellee",
+  // Formspree form ID (the part after formspree.io/f/). Blank = the form only prepares a message to copy.
+  formId: "mjyroqre",
   availability: "Remote from the Philippines for US and Canadian teams, working EST to PST hours"
 };
 
