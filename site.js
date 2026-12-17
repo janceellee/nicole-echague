@@ -277,7 +277,6 @@
     case() {
       const c = byId[main.dataset.case];
       if (!c) return;
-      document.title = `${c.title} · ${S.name}`;
       const i = sortedByDate.indexOf(c);
       const prev = sortedByDate[(i - 1 + sortedByDate.length) % sortedByDate.length];
       const next = sortedByDate[(i + 1) % sortedByDate.length];

@@ -3,28 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Refill and invoice automation · Nicole Echague</title>
+<title>Salesforce Invoice Automation with Apex | Nicole Echague</title>
 <meta name="description" content="Refill invoices that draft, check and send themselves, and stop for a person whenever something looks unusual.">
 <link rel="canonical" href="https://janceellee.github.io/nicole-echague/case-invoice-automation.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0B0B0F">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="en_CA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nicole Echague">
-<meta property="og:title" content="Refill and invoice automation · Nicole Echague">
+<meta property="og:title" content="Salesforce Invoice Automation with Apex | Nicole Echague">
 <meta property="og:description" content="Refill invoices that draft, check and send themselves, and stop for a person whenever something looks unusual.">
 <meta property="og:url" content="https://janceellee.github.io/nicole-echague/case-invoice-automation.html">
-<meta property="og:image" content="https://janceellee.github.io/nicole-echague/assets/og-card.png">
+<meta property="og:image" content="https://janceellee.github.io/nicole-echague/assets/og/invoice-automation.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600&display=swap">
-<link rel="stylesheet" href="styles.css?v=202612170900">
+<link rel="stylesheet" href="styles.css?v=202612171200">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Salesforce Invoice Automation with Apex", "description": "Refill invoices that draft, check and send themselves, and stop for a person whenever something looks unusual.", "image": "https://janceellee.github.io/nicole-echague/assets/og/invoice-automation.jpg", "datePublished": "2026-12-15", "author": {"@type": "Person", "name": "Nicole Echague", "url": "https://janceellee.github.io/nicole-echague/"}, "mainEntityOfPage": "https://janceellee.github.io/nicole-echague/case-invoice-automation.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://janceellee.github.io/nicole-echague/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://janceellee.github.io/nicole-echague/work.html"}, {"@type": "ListItem", "position": 3, "name": "Refill and invoice automation", "item": "https://janceellee.github.io/nicole-echague/case-invoice-automation.html"}]}]</script>
 </head>
 <body>
-<main data-page="case" data-case="invoice-automation"></main>
-<script src="data.js?v=202612170900"></script>
-<script src="site.js?v=202612170900"></script>
+<main data-page="case" data-case="invoice-automation"><div class="wrap"><div class="case-hero"><p><a href="work.html">Builds</a></p><h1>Refill and invoice automation</h1><p>Refill invoices that draft, check and send themselves, and stop for a person whenever something looks unusual.</p></div><article class="case-main"><h2>What wasn't working</h2><p>Invoices were built by hand, one at a time. Refills, member pricing and supply kits each had their own rules, so the work was slow and easy to get wrong.</p><h2>How I worked through it</h2><ol><li>Wrote down the billing team&#x27;s rules and agreed on which invoices are safe to send without a person.</li><li>Let a refill send itself only when its items, quantities and prices match the last paid order.</li><li>Left a window between drafting and sending so the billing team can review first.</li><li>Held invoices with a $0 total or missing contact details, and paused new ones while an earlier invoice is unpaid.</li></ol><h2>Components</h2><ul><li>Apex: Auto-send job with the matching and hold rules</li><li>Apex: Member pricing in the invoice builder</li><li>Trigger: Order errors become a task with the reason</li><li>Trigger: Text with a pay link when a card is declined</li><li>Email: Daily billing summary: drafts, unpaid invoices and errors</li></ul><h2>What changed</h2><ul><li>Routine refills go out without anyone building the invoice.</li><li>Billing reviews the exceptions instead of every invoice.</li><li>Member pricing is applied by the builder, not from memory.</li></ul><h2>Lesson learned</h2><p>Automate the sending last. The rules for when not to send matter more than the send itself.</p><h2>Stack</h2><p>Scheduled Apex, Apex triggers, Queueable jobs, Invoice builder, SMS</p></article></div></main>
+<script src="data.js?v=202612171200"></script>
+<script src="site.js?v=202612171200"></script>
 </body>
 </html>

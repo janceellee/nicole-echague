@@ -3,28 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Co-branded partner portals · Nicole Echague</title>
+<title>Salesforce Experience Cloud Partner Portals | Nicole Echague</title>
 <meta name="description" content="A reusable portal template that let a telehealth clinic launch a branded landing page, intake form and patient flow for each new partner in days instead of weeks.">
 <link rel="canonical" href="https://janceellee.github.io/nicole-echague/case-partner-portals.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0B0B0F">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="en_CA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nicole Echague">
-<meta property="og:title" content="Co-branded partner portals · Nicole Echague">
+<meta property="og:title" content="Salesforce Experience Cloud Partner Portals | Nicole Echague">
 <meta property="og:description" content="A reusable portal template that let a telehealth clinic launch a branded landing page, intake form and patient flow for each new partner in days instead of weeks.">
 <meta property="og:url" content="https://janceellee.github.io/nicole-echague/case-partner-portals.html">
-<meta property="og:image" content="https://janceellee.github.io/nicole-echague/assets/og-card.png">
+<meta property="og:image" content="https://janceellee.github.io/nicole-echague/assets/og/partner-portals.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600&display=swap">
-<link rel="stylesheet" href="styles.css?v=202612170900">
+<link rel="stylesheet" href="styles.css?v=202612171200">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Salesforce Experience Cloud Partner Portals", "description": "A reusable portal template that let a telehealth clinic launch a branded landing page, intake form and patient flow for each new partner in days instead of weeks.", "image": "https://janceellee.github.io/nicole-echague/assets/og/partner-portals.jpg", "datePublished": "2026-10-27", "author": {"@type": "Person", "name": "Nicole Echague", "url": "https://janceellee.github.io/nicole-echague/"}, "mainEntityOfPage": "https://janceellee.github.io/nicole-echague/case-partner-portals.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://janceellee.github.io/nicole-echague/"}, {"@type": "ListItem", "position": 2, "name": "Builds", "item": "https://janceellee.github.io/nicole-echague/work.html"}, {"@type": "ListItem", "position": 3, "name": "Co-branded partner portals", "item": "https://janceellee.github.io/nicole-echague/case-partner-portals.html"}]}]</script>
 </head>
 <body>
-<main data-page="case" data-case="partner-portals"></main>
-<script src="data.js?v=202612170900"></script>
-<script src="site.js?v=202612170900"></script>
+<main data-page="case" data-case="partner-portals"><div class="wrap"><div class="case-hero"><p><a href="work.html">Builds</a></p><h1>Co-branded partner portals</h1><p>A reusable portal template that let a telehealth clinic launch a branded landing page, intake form and patient flow for each new partner in days instead of weeks.</p></div><article class="case-main"><h2>What wasn't working</h2><p>Every new partner (employers, associations, member groups) needed its own branded page and intake path, and each one was being built by hand. Launches were slow, sites drifted apart, and patient data from each one arrived in a slightly different shape.</p><h2>How I worked through it</h2><ol><li>Mapped what every partner actually needed: a landing page, an intake form, a booking or invoice path, and a way to track where leads came from.</li><li>Built one Experience Cloud template with partner-specific branding (logo, colors, copy) driven by configuration instead of code.</li><li>Routed every form into the same patient (lead) object with a partner field, so reporting worked the same across all sites.</li><li>Worked out guest user access and sharing rules so public forms could create records without exposing any data.</li></ol><h2>Components</h2><ul><li>Site: Experience Cloud template with per-partner branding</li><li>LWC: Intake form component with validation and partner tagging</li><li>Apex: Guest-safe controller for creating patient records</li><li>Config: Custom domains on the CDN for each partner URL</li><li>Docs: Step-by-step guide so the team can launch the next partner</li></ul><h2>What changed</h2><ul><li>Seven partner sites launched, each with its own URL and branding.</li><li>Every intake lands in Salesforce tagged with its partner, so the team can see volume per partner.</li><li>Partners can now invoice their own patients from the same portal.</li><li>A written launch guide means a new partner no longer depends on one person.</li></ul><h2>Lesson learned</h2><p>Custom domains on the CDN only accept Experience Cloud sites, which shaped the whole architecture. Finding that limit early saved a rebuild.</p><h2>Stack</h2><p>Experience Cloud, Lightning Web Components, Apex, Guest user sharing, Custom domains / CDN, Google Docs</p></article></div></main>
+<script src="data.js?v=202612171200"></script>
+<script src="site.js?v=202612171200"></script>
 </body>
 </html>
