@@ -97,7 +97,7 @@ window.SITE_KINDS = [
 // Screens from inside client systems (from the 2026 PDF portfolio).
 window.SYSTEMS = [
   { group: "ghl", title: "CRM dashboard", text: "Pipeline value, opportunities, contacts, tasks and appointment performance.", shot: "assets/ghl-dashboard.webp" },
-  { group: "ghl", title: "Opportunity pipeline", text: "Stage-level sales and fulfillment tracking with customer records.", shot: "assets/ghl-pipeline.webp" },
+  { group: "ghl", title: "Opportunity pipeline", text: "Stage-level sales and fulfillment tracking, with customer names hidden.", shot: "assets/ghl-pipeline-private.webp" },
   { group: "ghl", title: "Lead nurture workflow", text: "Lead capture, opportunity creation, booking and follow-up automation.", shot: "assets/ghl-nurture.webp" },
   { group: "api", title: "Webhook CRM routing", text: "Webhook intake with assignment, tagging, email and notification branches.", shot: "assets/ghl-webhook.webp" },
   { group: "ghl", title: "Voice AI receptionist", text: "Voice agent with call objectives, availability and response guidance.", shot: "assets/ghl-voice-ai.webp" },
