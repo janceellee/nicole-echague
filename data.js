@@ -32,18 +32,18 @@ window.PILLARS = [
 
 // Every website Nicole has designed and built. Screenshots live in assets/.
 window.WEBSITES = [
-  { id: "mino", title: "Mino", client: "Physician-led peptide therapy", shot: "assets/site-1.webp", kind: "salesforce", kindLabel: "Company website",
-    blurb: "The brand site for a New York peptide therapy clinic, with an age check, cookie consent and a contact form that creates records in Salesforce.",
+  { id: "mino", title: "Mino", client: "Physician-led peptide therapy", shot: "assets/site-1b.webp", kind: "salesforce", kindLabel: "Company website",
+    blurb: "The WordPress site for a New York peptide therapy clinic. I added the age check and texting consent, and connected its inquiry forms so each one becomes a patient record in Salesforce.",
     tools: ["WordPress", "Custom CSS", "Salesforce"] },
+  { id: "belkin", title: "Belkin × Mino", client: "Physician referral program", shot: "assets/site-4b.webp", kind: "salesforce", kindLabel: "Membership website",
+    blurb: "A membership website for a New York physician's patients, with sign-up, a patient portal, online payments and monthly billing. I took it over from another developer, finished it and launched it in December 2026.",
+    tools: ["WordPress", "WooCommerce", "Payment gateway", "Salesforce"] },
   { id: "backtheblue", title: "Back the Blue", client: "Mino partner campaign", shot: "assets/site-2.webp", kind: "salesforce", kindLabel: "Campaign landing page",
     blurb: "A navy-and-gold campaign page for first responders and their unions, with a scrolling partner bar, radio tie-in and its own intake form.",
     tools: ["HTML/CSS", "Salesforce Sites", "Intake form"] },
   { id: "premier", title: "Premier Health", client: "Mino partner portal", shot: "assets/site-3.webp", kind: "salesforce", kindLabel: "Partner portal",
     blurb: "A co-branded page for an in-person clinic partnership, with services, a doctor profile and visit requests that book straight into the EHR.",
     tools: ["Experience Cloud", "LWC", "EHR booking API"] },
-  { id: "belkin", title: "Belkin × Mino", client: "Physician referral program", shot: "assets/site-4.webp", kind: "salesforce", kindLabel: "Membership site",
-    blurb: "A private membership site for a referring physician's patients, with membership tiers, FAQ, login and invoicing.",
-    tools: ["Salesforce Sites", "Visualforce", "Invoicing"] },
   { id: "babe", title: "B.A.B.E. × Mino", client: "Women's wellness community", shot: "assets/site-5.webp", kind: "salesforce", kindLabel: "Membership site + portal",
     blurb: "A soft, editorial membership site for a women's community, with its own member portal and an on-page assistant.",
     tools: ["Experience Cloud", "Member portal", "Custom typography"] },
@@ -154,9 +154,9 @@ window.ENGAGEMENTS = [
     result: "GoHighLevel and the platform's other tools working from the same synced data." },
   { role: "Salesforce Developer & Systems Specialist", org: "Mino", when: "2026 – Present",
     scope: "Salesforce build-out for a physician-led telehealth clinic in New York: the move onto Salesforce, partner websites and portals, integrations and day-to-day automation.",
-    did: ["Led the move onto Salesforce: planned the cutover, trained the team and handled go-live week.", "Designed and launched co-branded partner websites and portals on Experience Cloud, plus the company site and campaign pages.", "Built API integrations with the EHR, phone system, online store and fulfillment partner, and automated lead follow-up, order flags and texting rules.", "Connected an AI assistant that answers patient texts and hands off to the care team, and built a phone and texting panel inside Salesforce on Twilio.", "Automated refill invoicing, with checks that hold anything unusual for a person to review.", "Built a self-cleaning task queue and email alerts for the concierge team, plus a Do Not Disturb setting that every automatic text and email respects."],
-    tools: ["Salesforce", "Apex", "Experience Cloud", "Flows", "REST APIs", "Twilio", "Intercom Fin", "Zapier"],
-    result: "One Salesforce org running intake, partners, calls, texts, invoicing, orders and follow-up." },
+    did: ["Led the move onto Salesforce: planned the cutover, trained the team and handled go-live week.", "Designed and launched co-branded partner websites and portals on Experience Cloud, plus campaign pages and updates to the company site.", "Took over a partner's membership website mid-project, then finished and launched it with online payments and monthly billing.", "Moved order fulfillment to a new warehouse partner overnight, with orders and tracking connected through its API.", "Built API integrations with the EHR, phone system, online store and fulfillment partner, and automated lead follow-up, order flags and texting rules.", "Connected an AI assistant that answers patient texts and hands off to the care team, and built a phone and texting panel inside Salesforce on Twilio.", "Automated refill invoicing, with checks that hold anything unusual for a person to review.", "Built a self-cleaning task queue and email alerts for the concierge team, plus a Do Not Disturb setting that every automatic text and email respects."],
+    tools: ["Salesforce", "Apex", "Experience Cloud", "Flows", "REST APIs", "Twilio", "Intercom Fin", "WordPress", "WooCommerce", "Zapier"],
+    result: "One Salesforce org running intake, partners, memberships, calls, texts, invoicing, orders and follow-up." },
   { role: "Operations & Finance Administrator", finance: true, org: "Bermuda Bulk Gases", when: "Mar 2025 – Sep 2026",
     scope: "Day-to-day finance operations for a bulk-gas distributor: AP, bank reconciliation, procurement and reporting on Zoho Books and Google Sheets, plus GoHighLevel administration.",
     did: ["Owned the full AP cycle: invoice intake, GL coding, approval routing and scheduled vendor payments, reconciled every month-end.", "Ran monthly bank reconciliations, cleared discrepancies and aged items, and kept audit-ready documentation.", "Managed the vendor lifecycle: onboarding, W-9 and payment details, PO tracking and payment-status updates."],
@@ -246,6 +246,164 @@ window.CATEGORIES = [
 
 window.CASES = [
   {
+    id: "belkin-membership",
+    repo: true,
+    title: "Belkin membership website and billing",
+    kicker: "WordPress, WooCommerce and Salesforce",
+    summary: "A physician's membership website, taken over mid-project and launched with sign-up, a patient portal, online payments and monthly billing, all connected to Salesforce.",
+    categories: ["portals", "integrations", "salesforce"],
+    released: "2026-12-16",
+    status: "Live",
+    role: "Lead developer: takeover, integration, payments, launch",
+    timeline: "Dec 2026",
+    org: "Belkin × Mino, physician referral program",
+    stack: ["WordPress", "PHP", "WooCommerce Subscriptions", "Payment gateway", "Apex REST", "JavaScript"],
+    metrics: [
+      { value: "5 days", label: "from takeover to public launch" },
+      { value: "5", label: "membership plans with monthly billing" },
+      { value: "3", label: "sign-up paths, all feeding Salesforce" }
+    ],
+    problem: "The new site had been designed and started by another developer, but sign-ups didn't reach Salesforce, the card form was only a mock-up, and the legal pages still had blanks. The old site was still the one patients saw.",
+    approach: [
+      "Reviewed every page on desktop and phone, and kept one list of what was unfinished and who had to decide it.",
+      "Put my work in a separate plugin, so an update to the original site code couldn't wipe it out.",
+      "Tested sign-up, payment, renewal, refund, decline and cancellation on a staging site with test cards.",
+      "Installed it on the live site locked, then opened it only after approval, with a switch for each feature."
+    ],
+    build: [
+      { type: "Plugin", name: "WordPress add-on that sends each sign-up to Salesforce and retries if it fails" },
+      { type: "Apex", name: "REST endpoint that creates the patient, the concierge task and the team alert" },
+      { type: "Billing", name: "Monthly subscriptions whose billing date starts from the first completed visit" },
+      { type: "Payments", name: "Payment page, saved cards, receipts and a way to pay a failed renewal" },
+      { type: "Portal", name: "Cancellation request in the patient portal, with a backup email" },
+      { type: "Apex", name: "Visit invoice that sends itself when the appointment is confirmed" },
+      { type: "Access", name: "Limited login and written guide for the concierge" }
+    ],
+    outcome: [
+      "The new site is public, and the old address forwards to its sign-up page.",
+      "Membership, first-visit and concierge requests all reach Salesforce without retyping.",
+      "Patients can pay online and get a confirmation and a receipt."
+    ],
+    lesson: "Taking over someone else's build starts with a list, not with code. Knowing what was unfinished, and whose decision it was, is what made a quick launch possible."
+  },
+  {
+    id: "fulfillment-switch",
+    repo: true,
+    title: "Overnight fulfillment switch",
+    kicker: "Warehouse API and scheduled Apex",
+    summary: "Moved a clinic's orders from one fulfillment partner to another at midnight, replacing a Zapier hand-off with a direct connection to the new warehouse.",
+    categories: ["integrations", "automation", "salesforce"],
+    released: "2026-11-14",
+    status: "Live",
+    role: "Developer: integration, cutover, monitoring",
+    timeline: "Nov 2026",
+    org: "Mino, telehealth clinic (production org)",
+    stack: ["Apex", "REST API", "Scheduled Apex", "Extensiv 3PL", "EHR API"],
+    metrics: [
+      { value: "12 AM", label: "ET cutover, on a timed switch" },
+      { value: "Hourly", label: "tracking sync back to Salesforce" },
+      { value: "4× an hour", label: "check for missing addresses" }
+    ],
+    problem: "The clinic was changing fulfillment partners on a fixed date. Orders went out through Zapier, errors were buried in email, and an order sent to the wrong warehouse could ship twice or not at all.",
+    approach: [
+      "Built and tested the new connection while the old one kept running.",
+      "Put the change on a timed switch, so every order went to one warehouse or the other, never both.",
+      "Kept the old tracking feed on for orders already in the old warehouse.",
+      "Looked into every held order to find what was missing, then automated the common fixes."
+    ],
+    build: [
+      { type: "Apex", name: "Order sender for the new warehouse API" },
+      { type: "Job", name: "One-time midnight cutover switch" },
+      { type: "Job", name: "Tracking sync that also sends the patient a shipping text" },
+      { type: "Job", name: "Missing addresses filled in from the patient's chart, then the order is resent" },
+      { type: "Trigger", name: "Rejected orders become a task with the reason" },
+      { type: "Panel", name: "Home page shipping view for each warehouse" }
+    ],
+    outcome: [
+      "Orders moved to the new partner on the planned date.",
+      "Tracking comes back to the invoice without anyone copying it.",
+      "A held order says what it needs, and some fix themselves."
+    ],
+    lesson: "The cutover itself went to plan, but the first tracking sync didn't: it hit a platform limit and needed a fix days later. Now I check the first real results of a job, not only that it's scheduled."
+  },
+  {
+    id: "partner-invoicing",
+    repo: true,
+    title: "Partner pricing and invoicing",
+    kicker: "Experience Cloud and Apex",
+    summary: "Portals where partner practices invoice their own patients from their own price list, while the clinic keeps control of fulfillment and what each side earns.",
+    categories: ["portals", "salesforce", "automation"],
+    released: "2026-11-30",
+    status: "Live",
+    role: "Developer: rules, build, partner setup",
+    timeline: "Nov – Dec 2026",
+    org: "Mino, telehealth clinic + partner practices",
+    stack: ["Experience Cloud", "Lightning Web Components", "Apex", "Price books", "Reports & dashboards"],
+    metrics: [
+      { value: "Own", label: "price list for each partner that needs one" },
+      { value: "2×", label: "a month, payout periods for reporting" },
+      { value: "1", label: "invoice builder behind every partner" }
+    ],
+    problem: "Partner practices wanted to set their own prices and invoice their own patients. The clinic still had to ship the orders and know how much of each payment belonged to whom.",
+    approach: [
+      "Reused one invoice builder for every partner and moved the differences into settings.",
+      "Let partners start from their own price book instead of the clinic's.",
+      "Recorded the partner's share and the clinic's share on the invoice itself, so payouts come from a report.",
+      "Added an optional review step, where a partner submits an invoice and the clinic sends it."
+    ],
+    build: [
+      { type: "LWC", name: "Partner invoice builder with partner pricing" },
+      { type: "Apex", name: "Revenue split saved on each invoice" },
+      { type: "Report", name: "Partner payouts grouped by pay period" },
+      { type: "Setting", name: "Submit-for-review step, switched on per partner" },
+      { type: "Apex", name: "Supply kits added automatically when an order needs them" }
+    ],
+    outcome: [
+      "Partners prepare their own invoices without seeing other partners' patients or prices.",
+      "Payout totals come from the invoices instead of a separate spreadsheet.",
+      "A new partner's pricing rules are a setup task, not a rebuild."
+    ],
+    lesson: "When money is shared, save the split on the invoice when it happens. Working it out later from prices that have since changed doesn't hold up."
+  },
+  {
+    id: "patient-email",
+    repo: true,
+    title: "Patient and partner email sends",
+    kicker: "Apex email and opt-outs",
+    summary: "One-time announcements sent from Salesforce, one email per person, with the right people left out and every message saved on the record.",
+    categories: ["automation", "salesforce"],
+    released: "2026-11-02",
+    status: "Live",
+    role: "Developer: list rules, sending, logging",
+    timeline: "Nov – Dec 2026",
+    org: "Mino, telehealth clinic (production org)",
+    stack: ["Apex", "Email templates", "Activity logging", "Google Sheets"],
+    metrics: [
+      { value: "633", label: "patients in the first member letter" },
+      { value: "1", label: "email per recipient, never a shared CC" },
+      { value: "Full", label: "email text saved on each record" }
+    ],
+    problem: "The clinic needed to write to all of its patients, but nothing in the CRM separated patients from partners, staff and test records, and there was no safe way to send in bulk.",
+    approach: [
+      "Wrote the exclusion rules down and had the final list approved before anything went out.",
+      "Sent a test to the team first, then the real send in small batches.",
+      "Added a check that skips anyone who already has the message, after a re-run sent a few people the same notice twice.",
+      "Kept email opt-outs separate from Do Not Disturb, so unsubscribing doesn't stop an invoice or shipping update."
+    ],
+    build: [
+      { type: "Apex", name: "Batch sender that skips people already emailed" },
+      { type: "List", name: "Rules that leave out partners, staff, test records and duplicates" },
+      { type: "Logging", name: "Full email text saved on each person's record" },
+      { type: "Field", name: "Separate email opt-out and Do Not Disturb settings" }
+    ],
+    outcome: [
+      "The November member letter went to 633 patients, and a partner offer went to 39 partners.",
+      "Anyone on the team can open a record and read exactly what that person was sent.",
+      "Opt-outs are recorded on the person's record."
+    ],
+    lesson: "Never re-run a send to see what went wrong. The check for who already got it belongs in the first version, not the second."
+  },
+  {
     id: "invoice-automation",
     repo: true,
     title: "Refill and invoice automation",
@@ -318,6 +476,8 @@ window.CASES = [
     ],
     outcome: [
       "Common questions get an answer during the day without waiting for a free teammate.",
+      "Voicemails from existing patients get a text reply if nobody calls back first.",
+      "Billing questions go to the billing lead instead of the whole team.",
       "\"Where is my order\" is answered from the patient's latest paid order.",
       "Every hand-off leaves a task, and one teammate's reply closes it for everyone."
     ],
@@ -358,7 +518,8 @@ window.CASES = [
     outcome: [
       "The team calls and texts without leaving the patient record.",
       "Anyone can see who contacted a patient, when and what was said.",
-      "Missed calls turn into call-back tasks instead of a voicemail box to check."
+      "Missed calls turn into call-back tasks instead of a voicemail box to check.",
+      "When a line is busy or nobody answers, the panel says so in plain words."
     ],
     lesson: "People forgive a plain screen, but not a missing message. Logging came before looks."
   },
@@ -397,6 +558,7 @@ window.CASES = [
     outcome: [
       "Seven partner sites launched, each with its own URL and branding.",
       "Every intake lands in Salesforce tagged with its partner, so the team can see volume per partner.",
+      "Partners can now invoice their own patients from the same portal.",
       "A written launch guide means a new partner no longer depends on one person."
     ],
     lesson: "Custom domains on the CDN only accept Experience Cloud sites, which shaped the whole architecture. Finding that limit early saved a rebuild."
@@ -517,7 +679,8 @@ window.CASES = [
     outcome: [
       "Inquiries from every connected source land in one place.",
       "Each record shows which site it came from.",
-      "Referrals and contest entries arrive tagged, so campaigns can be measured."
+      "Referrals and contest entries arrive tagged, so campaigns can be measured.",
+      "Texting consent from the form carries over, so people who said no aren't texted."
     ],
     lesson: "An integration is only live when the data actually arrives. I test with a real submission end to end, not just the form."
   },
@@ -597,6 +760,7 @@ window.CASES = [
   },
   {
     id: "concierge-queue",
+    repo: true,
     title: "Concierge task queue and alerts",
     kicker: "Apex triggers · scheduled jobs · email",
     summary: "A task list that closes finished work on its own, plus email alerts that tell the care team when a new patient comes in.",
@@ -691,14 +855,14 @@ window.SERVICES = [
   {
     id: "web", title: "Website design & development",
     blurb: "Custom websites, funnels and landing pages, designed for the brand and wired into your CRM.",
-    deliverables: ["Design direction and layout", "Responsive build", "Forms connected to your CRM", "Custom domain and SSL", "Speed and SEO basics"],
-    timeline: "1–4 weeks per site", cases: ["partner-portals", "intake-forms"]
+    deliverables: ["Design direction and layout", "Responsive build", "Forms connected to your CRM", "Online payments, memberships and subscriptions", "Taking over and finishing an existing build", "Custom domain and SSL", "Speed and SEO basics"],
+    timeline: "1–4 weeks per site", cases: ["belkin-membership", "partner-portals", "intake-forms"]
   },
   {
     id: "integrations", title: "API integrations",
     blurb: "Connect your CRM to your EHR, accounting, store, phone system or anything else with an API.",
     deliverables: ["API mapping document", "Secure auth (Named Credentials, private apps)", "Webhooks and scheduled sync", "Zapier and Make with code steps", "Phone, SMS and AI assistant integrations", "Error logging and alerts", "Runbook for your team"],
-    timeline: "1–8 weeks", cases: ["ai-concierge", "phone-panel", "ehr-sync"]
+    timeline: "1–8 weeks", cases: ["ai-concierge", "fulfillment-switch", "ehr-sync"]
   },
   {
     id: "support", title: "Ongoing admin & support",
@@ -712,12 +876,13 @@ window.SKILLS = [
   { group: "Salesforce", items: [
     { name: "Apex", cases: ["ai-concierge", "phone-panel", "invoice-automation", "ehr-sync", "lead-automation", "sms-guardrails", "partner-portals"] },
     { name: "Flows", cases: ["lead-automation"] },
-    { name: "Triggers & scheduled jobs", cases: ["invoice-automation", "concierge-queue", "lead-automation"] },
-    { name: "Lightning Web Components", cases: ["partner-portals"] },
-    { name: "Experience Cloud", cases: ["partner-portals", "qr-tracking"] },
+    { name: "Triggers & scheduled jobs", cases: ["invoice-automation", "fulfillment-switch", "concierge-queue", "lead-automation"] },
+    { name: "Lightning Web Components", cases: ["partner-portals", "partner-invoicing"] },
+    { name: "Experience Cloud", cases: ["partner-portals", "partner-invoicing", "qr-tracking"] },
     { name: "Visualforce", cases: ["qr-tracking", "intake-forms"] },
     { name: "Sharing & guest access", cases: ["partner-portals", "qr-tracking"] },
-    { name: "Reports & dashboards", cases: ["lead-automation"] }
+    { name: "Reports & dashboards", cases: ["lead-automation", "partner-invoicing"] },
+    { name: "Bulk email & opt-outs", cases: ["patient-email"] }
   ]},
   { group: "GoHighLevel", items: [
     { name: "Sub-account builds", cases: [] },
@@ -728,7 +893,7 @@ window.SKILLS = [
     { name: "A2P 10DLC & Trust Center", cases: [] }
   ]},
   { group: "API integrations", items: [
-    { name: "REST APIs", cases: ["ehr-sync", "ai-concierge"] },
+    { name: "REST APIs", cases: ["ehr-sync", "fulfillment-switch", "belkin-membership", "ai-concierge"] },
     { name: "AI agents (Intercom Fin)", cases: ["ai-concierge"] },
     { name: "Webhooks", cases: ["intake-forms", "phone-panel"] },
     { name: "Named Credentials", cases: ["ehr-sync"] },
@@ -739,7 +904,9 @@ window.SKILLS = [
   { group: "Web development", items: [
     { name: "HTML, CSS & JavaScript", cases: ["partner-portals"] },
     { name: "Responsive layout", cases: ["partner-portals"] },
-    { name: "WordPress & site builders", cases: [] },
+    { name: "WordPress & PHP", cases: ["belkin-membership"] },
+    { name: "WooCommerce, payments & subscriptions", cases: ["belkin-membership"] },
+    { name: "Site builders", cases: [] },
     { name: "Custom domains & DNS", cases: ["partner-portals"] }
   ]},
   { group: "Finance & accounting", items: [

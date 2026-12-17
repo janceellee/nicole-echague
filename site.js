@@ -241,17 +241,17 @@
   const render = {
     home() {
       // Three sites fanned like a hand of cards; hover spreads them, click opens the viewer.
-      document.getElementById("fan").innerHTML = ["backtheblue", "wegotu", "babe"].map(id => {
+      document.getElementById("fan").innerHTML = ["wegotu", "belkin", "babe"].map(id => {
         const i = SITES.findIndex(w => w.id === id), w = SITES[i];
         // The fan sets its own transforms, so these cards skip the scroll-reveal shift.
         return siteCard(w, "", i).replace("site-card reveal", "site-card").replace('<button class="browser"',
           `<span class="fan-label"><span>${esc(w.title)}</span><span>${esc(w.kindLabel)}</span></span><button class="browser"`);
       }).join("");
       document.getElementById("exp-rail").innerHTML = runLog(ENGS) + ENGS.slice(0, 4).map(tlItem).join("");
-      const stack = ["Salesforce", "Apex", "Flows", "Experience Cloud", "GoHighLevel", "Zapier", "Make", "REST APIs", "Webhooks", "NetSuite", "QuickBooks", "Xero", "Zoho Books", "SAP S/4HANA", "Excel & VBA", "Power BI", "HTML/CSS/JS", "WordPress", "Claude"];
+      const stack = ["Salesforce", "Apex", "Flows", "Experience Cloud", "GoHighLevel", "Zapier", "Make", "REST APIs", "Webhooks", "NetSuite", "QuickBooks", "Xero", "Zoho Books", "SAP S/4HANA", "Excel & VBA", "Power BI", "HTML/CSS/JS", "WordPress", "WooCommerce", "Twilio", "Intercom", "Claude"];
       const row = stack.map(t => `<span>${esc(t)}</span>`).join("");
       document.getElementById("ticker").innerHTML = row + row;
-      document.getElementById("featured").innerHTML = ["ai-concierge", "phone-panel", "invoice-automation"].map(id => caseCard(byId[id])).join("");
+      document.getElementById("featured").innerHTML = ["belkin-membership", "ai-concierge", "phone-panel"].map(id => caseCard(byId[id])).join("");
       apiFlow(document.getElementById("api-flow"));
     },
 
