@@ -205,7 +205,7 @@
     const steps = window.API_FLOW;
     el.innerHTML = `
       <div class="flow-head">
-        <div><span class="eyebrow">Live client integration</span><h3>GoHighLevel → Zapier → NetSuite</h3></div>
+        <div><span class="eyebrow">Step through one</span><h3>GoHighLevel → Zapier → NetSuite</h3></div>
         <button class="btn btn-primary run-btn" type="button">▶ Run the sync</button>
       </div>
       <ol class="flow-track">${steps.map((s, i) => `
@@ -265,6 +265,15 @@
     },
 
     systems() {
+      const ints = window.INTEGRATIONS;
+      const intGrid = document.getElementById("int-grid");
+      intGrid.innerHTML = ints.map(x => `
+        <${x.c ? `a href="${caseUrl(x.c)}"` : "div"} class="card case-card int-card reveal" data-int="${x.group}">
+          <div class="int-route"><b>${esc(x.from_)}</b><i aria-label="${x.two ? "both ways" : "to"}">${x.two ? "⇄" : "→"}</i><b>${esc(x.to)}</b></div>
+          <h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>
+          <span class="int-foot"><span class="tag">${esc(x.when)}</span>${x.c ? '<span class="more">See the project <span class="arr">→</span></span>' : ""}</span>
+        </${x.c ? "a" : "div"}>`).join("");
+      filterable(intGrid, document.getElementById("int-filters"), document.getElementById("int-count"), window.INTEGRATION_GROUPS, "data-int", "connection", false);
       const grid = document.getElementById("sys-grid");
       grid.innerHTML = window.SYSTEMS.map(sysCard).join("");
       filterable(grid, document.getElementById("sys-filters"), document.getElementById("sys-count"), window.SYSTEM_GROUPS, "data-group", "screen", true);

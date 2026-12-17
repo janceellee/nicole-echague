@@ -3,7 +3,7 @@
 
 import tempfile,datetime,subprocess,json,re,html,os,glob
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); S='./'; U='https://janceellee.github.io/nicole-echague/'
-js='var window={};\n'+open(S+'data.js').read()+'\nJSON.stringify({c:window.CASES,w:window.WEBSITES,k:window.SKILLS,s:window.SYSTEMS})'
+js='var window={};\n'+open(S+'data.js').read()+'\nJSON.stringify({c:window.CASES,w:window.WEBSITES,k:window.SKILLS,s:window.SYSTEMS,i:window.INTEGRATIONS})'
 tmp=tempfile.mkdtemp()+'/e.js'; open(tmp,'w').write(js)
 D=json.loads(subprocess.run(['osascript','-l','JavaScript',tmp],capture_output=True,text=True,check=True).stdout)
 e=lambda x:html.escape(str(x))
@@ -27,6 +27,7 @@ fill('work.html','work-grid',''.join(f'<a class="card" href="case-{c["id"]}.html
 fill('websites.html','sites-grid',''.join(f'<article><img src="{w["shot"]}" alt="Home page of the {e(w["title"])} website" loading="lazy" width="1440" height="900"><h3>{e(w["title"])}</h3><p>{e(w["client"])}. {e(w["blurb"])}</p></article>' for w in D['w']))
 fill('skills.html','skill-groups',''.join(f'<div><h3>{e(g["group"])}</h3><ul>{li(i["name"] for i in g["items"])}</ul></div>' for g in D['k']))
 fill('systems.html','sys-grid',''.join(f'<div><b>{e(s["title"])}</b><p>{e(s["text"])}</p></div>' for s in D['s']))
+fill('systems.html','int-grid',''.join(f'<div><h3>{e(x["title"])}</h3><p>{e(x["from_"])} to {e(x["to"])}. {e(x["text"])}</p></div>' for x in D['i']))
 p=S+'site.js'; x=open(p).read(); x=x.replace('      document.title = `${c.title} · ${S.name}`;\n',''); open(p,'w').write(x)
 p=S+'sitemap.xml'; x=open(p).read(); x=re.sub(r'(</loc>)(<lastmod>.*?</lastmod>)?',r'\1<lastmod>'+datetime.date.today().isoformat()+r'</lastmod>',x); open(p,'w').write(x)
 for f in sorted(glob.glob(S+'case-*.html')):
