@@ -72,7 +72,7 @@
         <canvas id="stars" aria-hidden="true"></canvas>
         <span class="eyebrow">// next step</span>
         <h2>What's <span class="s">slowing you down</span>?</h2>
-        <p class="muted measure">Tell me in a few lines. I'll reply with questions or how I'd fix it.</p>
+        <p class="muted measure">Tell me in a few lines. I usually reply within a few hours on US business days.</p>
         <a class="btn btn-primary magnetic" href="contact.html">Send me a message →</a>
       </div>
       <div class="foot-grid">
@@ -415,7 +415,7 @@
             form.querySelectorAll(".choice").forEach(c => c.setAttribute("aria-pressed", "false"));
             counter.textContent = "0 characters";
             status.hidden = false;
-            status.textContent = "Thank you! Your message was sent, and I'll reply by email.";
+            status.textContent = "Thank you! Your message was sent. I usually reply by email within a few hours on US business days.";
             return;
           }
           intro = "Sorry, your message didn't go through. Nothing was lost:";
