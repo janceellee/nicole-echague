@@ -81,6 +81,7 @@
           <p class="muted measure">${esc(S.role)}. Finance and accounting, websites, CRM systems and the integrations between them.</p>
         </div>
         <div><h3>Pages</h3><ul>${links.map(([, href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}<li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Hire me for</h3><ul><li><a href="salesforce-developer-philippines.html">Salesforce development</a></li><li><a href="gohighlevel-developer-philippines.html">GoHighLevel</a></li><li><a href="finance.html">Bookkeeping &amp; finance</a></li></ul></div>
         <div><h3>Elsewhere</h3><ul>
           <li>${ext(S.upwork)}</li><li>${ext(S.github)}</li>
         </ul></div>
@@ -320,6 +321,7 @@
               </dl>
             </aside>
           </div>
+          <section class="reveal" style="margin:56px 0 24px"><h2>Related projects</h2><div class="grid grid-3" style="margin-top:20px">${CASES.filter(o => o !== c).sort((a, b) => b.categories.filter(k => c.categories.includes(k)).length - a.categories.filter(k => c.categories.includes(k)).length).slice(0, 3).map(caseCard).join("")}</div></section>
           <nav class="case-nav" aria-label="More builds">
             <a class="card case-card spot" href="${caseUrl(prev.id)}"><span class="mono muted">← Previous</span><h3>${esc(prev.title)}</h3></a>
             <a class="card case-card spot next" href="${caseUrl(next.id)}"><span class="mono muted">Next →</span><h3>${esc(next.title)}</h3></a>
