@@ -46,10 +46,10 @@
       <a class="logo" href="index.html" aria-label="${esc(S.name)}, home">${wordmark}</a>
       <nav class="nav" id="site-nav" aria-label="Main">
         ${links.map(([k, href, label]) => `<a href="${href}"${k === activeKey ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
-        <a class="nav-contact" href="contact.html"${activeKey === "contact" ? ' aria-current="page"' : ""}>Contact · Work with me</a>
+        <a class="nav-contact" href="contact.html"${activeKey === "contact" ? ' aria-current="page"' : ""}>Contact me</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-primary magnetic" href="contact.html">Work with me</a>
+        <a class="btn btn-primary magnetic" href="contact.html">Message me</a>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="burger"></span></button>
       </div>
     </div>`;
@@ -71,9 +71,9 @@
       <div class="foot-cta">
         <canvas id="stars" aria-hidden="true"></canvas>
         <span class="eyebrow">// next step</span>
-        <h2>Let's build <span class="s">something good</span></h2>
-        <p class="muted measure">A website, a CRM, or the integration that finally connects them. Tell me what you need.</p>
-        <a class="btn btn-primary magnetic" href="contact.html">Work with me →</a>
+        <h2>What's <span class="s">slowing you down</span>?</h2>
+        <p class="muted measure">Tell me in a few lines. I'll reply with questions or how I'd fix it.</p>
+        <a class="btn btn-primary magnetic" href="contact.html">Send me a message →</a>
       </div>
       <div class="foot-grid">
         <div class="stack">
@@ -248,10 +248,11 @@
         return siteCard(w, "", i).replace("site-card reveal", "site-card").replace('<button class="browser"',
           `<span class="fan-label"><span>${esc(w.title)}</span><span>${esc(w.kindLabel)}</span></span><button class="browser"`);
       }).join("");
-      document.getElementById("exp-rail").innerHTML = runLog(ENGS) + ENGS.slice(0, 4).map(tlItem).join("");
+      document.getElementById("exp-rail").innerHTML = ENGS.slice(0, 2).map((e, i) => tlItem(e, i + 1)).join("");
       const stack = ["Salesforce", "Apex", "Flows", "Experience Cloud", "GoHighLevel", "Zapier", "Make", "REST APIs", "Webhooks", "NetSuite", "QuickBooks", "Xero", "Zoho Books", "SAP S/4HANA", "Excel & VBA", "Power BI", "HTML/CSS/JS", "WordPress", "WooCommerce", "Twilio", "Intercom"];
       const row = stack.map(t => `<span>${esc(t)}</span>`).join("");
-      document.getElementById("ticker").innerHTML = row + row;
+      const ticker = document.getElementById("ticker");
+      if (ticker) ticker.innerHTML = row + row;
       document.getElementById("featured").innerHTML = ["belkin-membership", "ai-concierge", "phone-panel"].map(id => caseCard(byId[id])).join("");
       apiFlow(document.getElementById("api-flow"));
     },
