@@ -571,3 +571,12 @@ a.tile { text-decoration: none; color: inherit; }
   #remote .remote-points .card { padding: 16px; }
   #remote .clock-face { width: 84px; height: 84px; }
 }
+
+/* Connections on the Systems page */
+.int-card { gap: 12px; }
+.int-route { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-family: var(--mono); font-size: .78rem; }
+.int-route b { font-weight: 500; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); }
+.int-route i { font-style: normal; color: var(--accent); font-size: 1rem; }
+.int-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
+.int-foot .more { margin-top: 0; }
+@media (max-width: 640px) { #int-filters { min-height: 91px; } }

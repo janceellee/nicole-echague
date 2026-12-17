@@ -124,6 +124,32 @@ window.SYSTEMS = [
   { group: "zoho", title: "Profit and loss", text: "Period-based income and expense reporting with account detail.", shot: "assets/zoho-pnl.webp" }
 ];
 
+// Every system-to-system connection. two: data moves both ways. c: case study id.
+window.INTEGRATIONS = [
+  {"from_": "Health records (EHR)", "to": "Salesforce", "two": true, "title": "Patients, visits and orders", "text": "Matches the same person in both systems, creates missing charts and fills in blanks. Shipping notes go back to the provider.", "when": "Every 15 min", "c": "ehr-sync", "group": "data"},
+  {"from_": "Warehouse (Extensiv)", "to": "Salesforce", "two": true, "title": "Orders out, tracking back", "text": "Paid orders go to the warehouse. Tracking comes back to the invoice and the customer gets a text.", "when": "Hourly", "c": "fulfillment-switch", "group": "data"},
+  {"from_": "Payment gateway", "to": "Salesforce", "two": true, "title": "Card payments on invoices", "text": "Customers pay from a link, and the invoice updates with the result, including declined cards.", "when": "On payment", "c": "invoice-automation", "group": "data"},
+  {"from_": "Google Calendar", "to": "Salesforce", "two": true, "title": "Appointments in one calendar", "text": "Bookings made in either place show up together, next to visits from the health records system.", "when": "Twice an hour", "c": "", "group": "data"},
+  {"from_": "GoHighLevel", "to": "Salesforce", "two": true, "title": "Moving off GoHighLevel", "text": "Brought over contacts, conversations and invoices, then kept invoices matched while both systems were in use.", "when": "Scheduled sync", "c": "", "group": "data"},
+  {"from_": "Twilio", "to": "Salesforce", "two": true, "title": "Calls, texts and voicemail", "text": "A phone panel inside Salesforce. Every call and text is saved on the customer's record.", "when": "Instant", "c": "phone-panel", "group": "talk"},
+  {"from_": "RingCentral", "to": "Salesforce", "two": true, "title": "Business line texts and recordings", "text": "Texts, missed calls and call recordings from the office line, with rules for quiet hours.", "when": "Scheduled sync", "c": "sms-guardrails", "group": "talk"},
+  {"from_": "Intercom Fin AI", "to": "Salesforce", "two": true, "title": "AI that answers customer texts", "text": "Sends the AI the customer's history, order and invoice, checks its reply, then hands off to the team when needed.", "when": "Instant", "c": "ai-concierge", "group": "talk"},
+  {"from_": "AI assistants", "to": "Salesforce", "two": false, "title": "Conversation lookup API", "text": "A secure, read-only API that finds a customer by name, phone or email and returns the full conversation.", "when": "On request", "c": "", "group": "talk"},
+  {"from_": "WooCommerce", "to": "Salesforce", "two": false, "title": "Membership sign-ups", "text": "Each website sign-up becomes a customer record, a task and a team alert, with retries if something fails.", "when": "Within minutes", "c": "belkin-membership", "group": "web"},
+  {"from_": "Website forms", "to": "Salesforce", "two": false, "title": "Inquiries from every site", "text": "Forms and emails from the company and partner sites land in one place, tagged with where they came from.", "when": "Within minutes", "c": "intake-forms", "group": "web"},
+  {"from_": "Referral Rock", "to": "Salesforce", "two": false, "title": "Referral program leads", "text": "New referrals arrive tagged to the program.", "when": "Instant", "c": "intake-forms", "group": "web"},
+  {"from_": "Easypromos", "to": "Salesforce", "two": false, "title": "Contest and giveaway entries", "text": "Entries from five promotions become tagged leads, with phone numbers cleaned up.", "when": "Instant", "c": "intake-forms", "group": "web"},
+  {"from_": "QR codes", "to": "Salesforce", "two": false, "title": "Scan tracking", "text": "Printed codes pass through a counter before opening the page, so each flyer can be measured.", "when": "Instant", "c": "qr-tracking", "group": "web"},
+  {"from_": "GoHighLevel", "to": "NetSuite", "two": false, "title": "Invoices to sales orders", "text": "Zapier and custom JavaScript turned each invoice into a clean order. Step through it below.", "when": "On invoice", "c": "", "group": "data"}
+];
+
+window.INTEGRATION_GROUPS = [
+  { id: "all", label: "All connections" },
+  { id: "data", label: "Data & billing" },
+  { id: "talk", label: "Phone, text & AI" },
+  { id: "web", label: "Websites & leads" }
+];
+
 window.SYSTEM_GROUPS = [
   { id: "all", label: "All screens" },
   { id: "ghl", label: "GoHighLevel" },
@@ -131,7 +157,7 @@ window.SYSTEM_GROUPS = [
   { id: "zoho", label: "Zoho finance" }
 ];
 
-// A live client integration, step by step (GoHighLevel → Zapier → NetSuite).
+// A client integration, step by step (GoHighLevel → Zapier → NetSuite).
 window.API_FLOW = [
   { kind: "Trigger", app: "GoHighLevel", title: "Invoice webhook",
     text: "Fires on a new or paid invoice. The payload carries contact details, billing address, invoice number and prefix, issue date and the raw invoice-items block.",

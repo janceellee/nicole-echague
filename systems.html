@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Systems &amp; API Integrations | Nicole Echague</title>
-<meta name="description" content="CRM, Zapier automation and API integration screens from live client systems, including GoHighLevel, NetSuite and Zoho.">
+<title>Salesforce &amp; API Integrations I've Built | Nicole Echague</title>
+<meta name="description" content="Salesforce API integrations with Twilio, WooCommerce, Extensiv, Google Calendar, RingCentral, Intercom Fin, GoHighLevel and NetSuite, built by a remote developer.">
 <link rel="canonical" href="https://janceellee.github.io/nicole-echague/systems.html">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nicole Echague">
 <meta property="og:title" content="Systems &amp; API Integrations | Nicole Echague">
-<meta property="og:description" content="CRM, Zapier automation and API integration screens from live client systems, including GoHighLevel, NetSuite and Zoho.">
+<meta property="og:description" content="Salesforce API integrations with Twilio, WooCommerce, Extensiv, Google Calendar, RingCentral, Intercom Fin, GoHighLevel and NetSuite, built by a remote developer.">
 <meta property="og:url" content="https://janceellee.github.io/nicole-echague/systems.html">
 <meta property="og:image" content="https://janceellee.github.io/nicole-echague/assets/og-card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612180100">
+<link rel="stylesheet" href="styles.css?v=202612180200">
 </head>
 <body>
 <header class="site-header"></header>
@@ -31,7 +31,15 @@
     <div class="wrap stack" style="gap:22px">
       <span class="eyebrow">Systems & APIs</span>
       <h1>Inside the <em class="s">systems</em> I build.</h1>
-      <p class="hero-lede">GoHighLevel sub-accounts, Zapier and API integrations, and Zoho Books finance work (AP, reconciliation, A/R aging, P&amp;L), straight from client accounts. Click any screen to see it full size.</p>
+      <p class="hero-lede">15 connections between the tools a business runs on, from phones and payments to warehouses and AI, plus screens from GoHighLevel, Zapier and Zoho Books.</p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" id="connections">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px"><div><h2>What I've <em class="s">connected</em></h2><p class="muted measure">Each one was built for a real business. Follow "See the project" for the full story.</p></div><span class="count" id="int-count" aria-live="polite"></span></div>
+      <div id="int-filters" class="filters" role="group" aria-label="Filter connections" style="margin-bottom:24px"></div>
+      <div class="grid grid-3" id="int-grid"><!--s--><div><h3>Patients, visits and orders</h3><p>Health records (EHR) to Salesforce. Matches the same person in both systems, creates missing charts and fills in blanks. Shipping notes go back to the provider.</p></div><div><h3>Orders out, tracking back</h3><p>Warehouse (Extensiv) to Salesforce. Paid orders go to the warehouse. Tracking comes back to the invoice and the customer gets a text.</p></div><div><h3>Card payments on invoices</h3><p>Payment gateway to Salesforce. Customers pay from a link, and the invoice updates with the result, including declined cards.</p></div><div><h3>Appointments in one calendar</h3><p>Google Calendar to Salesforce. Bookings made in either place show up together, next to visits from the health records system.</p></div><div><h3>Moving off GoHighLevel</h3><p>GoHighLevel to Salesforce. Brought over contacts, conversations and invoices, then kept invoices matched while both systems were in use.</p></div><div><h3>Calls, texts and voicemail</h3><p>Twilio to Salesforce. A phone panel inside Salesforce. Every call and text is saved on the customer&#x27;s record.</p></div><div><h3>Business line texts and recordings</h3><p>RingCentral to Salesforce. Texts, missed calls and call recordings from the office line, with rules for quiet hours.</p></div><div><h3>AI that answers customer texts</h3><p>Intercom Fin AI to Salesforce. Sends the AI the customer&#x27;s history, order and invoice, checks its reply, then hands off to the team when needed.</p></div><div><h3>Conversation lookup API</h3><p>AI assistants to Salesforce. A secure, read-only API that finds a customer by name, phone or email and returns the full conversation.</p></div><div><h3>Membership sign-ups</h3><p>WooCommerce to Salesforce. Each website sign-up becomes a customer record, a task and a team alert, with retries if something fails.</p></div><div><h3>Inquiries from every site</h3><p>Website forms to Salesforce. Forms and emails from the company and partner sites land in one place, tagged with where they came from.</p></div><div><h3>Referral program leads</h3><p>Referral Rock to Salesforce. New referrals arrive tagged to the program.</p></div><div><h3>Contest and giveaway entries</h3><p>Easypromos to Salesforce. Entries from five promotions become tagged leads, with phone numbers cleaned up.</p></div><div><h3>Scan tracking</h3><p>QR codes to Salesforce. Printed codes pass through a counter before opening the page, so each flyer can be measured.</p></div><div><h3>Invoices to sales orders</h3><p>GoHighLevel to NetSuite. Zapier and custom JavaScript turned each invoice into a clean order. Step through it below.</p></div><!--/s--></div>
     </div>
   </section>
 
@@ -43,6 +51,7 @@
 
   <section class="band alt">
     <div class="wrap">
+      <h2 style="margin-bottom:24px">Screens from the <em class="s">systems</em></h2>
       <div class="section-head" style="margin-bottom:40px">
         <div id="sys-filters" class="filters" role="group" aria-label="Filter by platform" style="flex-direction:row;max-width:none"></div>
         <span class="count" id="sys-count" aria-live="polite"></span>
@@ -52,7 +61,7 @@
     </div>
   </section>
 </main>
-<script src="data.js?v=202612180100"></script>
-<script src="site.js?v=202612180100"></script>
+<script src="data.js?v=202612180200"></script>
+<script src="site.js?v=202612180200"></script>
 </body>
 </html>
