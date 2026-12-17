@@ -37,7 +37,8 @@
   ];
   const activeKey = page;
   const wordmark = `<span class="mark" aria-hidden="true">NE</span><span class="full">${esc(S.name)}</span>`;
-  const header = document.createElement("header");
+  // The empty bar is already in the page, so adding the menu doesn't push the content down.
+  const header = document.querySelector("header.site-header") || document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
     <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
@@ -52,7 +53,7 @@
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="burger"></span></button>
       </div>
     </div>`;
-  document.body.prepend(header);
+  if (!header.isConnected) document.body.prepend(header);
 
   const menuBtn = header.querySelector("#menu-btn");
   const nav = header.querySelector("#site-nav");
