@@ -392,13 +392,35 @@
         c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"));
         document.getElementById("f-type").value = [...form.querySelectorAll('.choice[aria-pressed="true"]')].map(x => x.textContent).join(", ");
       }));
-      form.addEventListener("submit", e => {
+      const send = document.getElementById("f-send");
+      if (S.formId) send.textContent = "Send message";
+      form.addEventListener("submit", async e => {
         e.preventDefault();
-        if (!form.reportValidity()) return;
+        if (send.disabled || !form.reportValidity()) return;
         const v = id => document.getElementById(id).value;
         const body = `Name: ${v("f-name")}\nEmail: ${v("f-email")}\nCompany: ${v("f-company")}\nInterested in: ${v("f-type") || "-"}\n\n${v("f-msg")}`;
+        let intro = "This form doesn't send by itself yet. Your message is ready:";
+        if (S.formId) {
+          send.disabled = true; send.textContent = "Sending…"; status.hidden = true;
+          let sent = false;
+          try {
+            const res = await fetch(`https://formspree.io/f/${encodeURIComponent(S.formId)}`, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+            sent = res.ok;
+          } catch (err) { /* offline or blocked: the copy option below still works */ }
+          send.disabled = false; send.textContent = "Send message";
+          if (sent) {
+            form.reset();
+            document.getElementById("f-type").value = "";
+            form.querySelectorAll(".choice").forEach(c => c.setAttribute("aria-pressed", "false"));
+            counter.textContent = "0 characters";
+            status.hidden = false;
+            status.textContent = "Thank you! Your message was sent, and I'll reply by email.";
+            return;
+          }
+          intro = "Sorry, your message didn't go through. Nothing was lost:";
+        }
         status.hidden = false;
-        status.innerHTML = `This form doesn't send by itself yet. Your message is ready: <button class="text-link" type="button" id="copy-msg">copy it</button> and send it to me on ${ext(S.upwork)}.`;
+        status.innerHTML = `${intro} <button class="text-link" type="button" id="copy-msg">copy it</button> and send it to me on ${ext(S.upwork)}.`;
         document.getElementById("copy-msg").addEventListener("click", () => copy(body, "Message copied"));
       });
     }
