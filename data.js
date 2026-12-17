@@ -97,7 +97,7 @@ window.SITE_KINDS = [
 // Screens from inside client systems (from the 2026 PDF portfolio).
 window.SYSTEMS = [
   { group: "ghl", title: "CRM dashboard", text: "Pipeline value, opportunities, contacts, tasks and appointment performance.", shot: "assets/ghl-dashboard.webp" },
-  { group: "ghl", title: "Opportunity pipeline", text: "Stage-level sales and fulfillment tracking, with customer names hidden.", shot: "assets/ghl-pipeline-private.webp" },
+  { group: "ghl", title: "Opportunity pipeline", text: "Stage-level sales and fulfillment tracking, with customer names hidden.", shot: "assets/ghl-pipeline-hidden.webp" },
   { group: "ghl", title: "Lead nurture workflow", text: "Lead capture, opportunity creation, booking and follow-up automation.", shot: "assets/ghl-nurture.webp" },
   { group: "api", title: "Webhook CRM routing", text: "Webhook intake with assignment, tagging, email and notification branches.", shot: "assets/ghl-webhook.webp" },
   { group: "ghl", title: "Voice AI receptionist", text: "Voice agent with call objectives, availability and response guidance.", shot: "assets/ghl-voice-ai.webp" },
@@ -106,22 +106,22 @@ window.SYSTEMS = [
   { group: "ghl", title: "Digital course", text: "Modules, lessons, certificates, pricing and controlled student access.", shot: "assets/ghl-course.webp" },
   { group: "ghl", title: "Conversation AI assistant", text: "Website chat assistant with training, goals, rules and conversation logs.", shot: "assets/ghl-chat-ai.webp" },
   { group: "ghl", title: "Membership offer", text: "Recurring membership with courses, workshops, resources and checkout.", shot: "assets/ghl-membership.webp" },
-  { group: "ghl", title: "Invoice management", text: "Draft, due, paid and overdue invoice monitoring and search.", shot: "assets/ghl-invoices.webp" },
+  { group: "ghl", title: "Invoice management", text: "Draft, due, paid and overdue invoice monitoring and search.", shot: "assets/ghl-invoices-hidden.webp" },
   { group: "ghl", title: "Invoice builder", text: "Business details, payment options, line items, taxes and preview.", shot: "assets/ghl-invoice-builder.webp" },
   { group: "api", title: "Payment integrations", text: "Payment providers for invoices, orders, subscriptions and links.", shot: "assets/ghl-payments.webp" },
   { group: "api", title: "Multi-step automation", text: "Triggers, filters, routing, record updates and downstream actions in Zapier.", shot: "assets/zap-multistep.webp" },
   { group: "api", title: "Invoice and order orchestration", text: "Webhook intake, JavaScript parsing, formatting and order sync.", shot: "assets/zap-orders.webp" },
   { group: "api", title: "Developer API connector", text: "Private authentication, custom actions, mapping and API automation.", shot: "assets/zap-api-connector.webp" },
-  { group: "zoho", title: "Financial dashboard", text: "Cash flow, receivables, payables, income and operating-expense reporting.", shot: "assets/zoho-dashboard.webp" },
-  { group: "zoho", title: "Inventory items", text: "Warehouse inventory, stock status, pricing and reorder visibility.", shot: "assets/zoho-inventory.webp" },
-  { group: "zoho", title: "Expense management", text: "Expense tracking across operating accounts and cost categories.", shot: "assets/zoho-expenses.webp" },
-  { group: "zoho", title: "Payments received", text: "Customer payments, invoice application, references and unused balances.", shot: "assets/zoho-payments.webp" },
-  { group: "zoho", title: "A/R aging", text: "Current and overdue balances organized for receivables monitoring.", shot: "assets/zoho-ar-aging.webp" },
-  { group: "zoho", title: "Bank reconciliation", text: "Statement-to-book matching with categorized and unmatched transactions.", shot: "assets/zoho-bankrec.webp" },
-  { group: "zoho", title: "Purchase orders", text: "Supplier orders, delivery dates, open commitments and billed values.", shot: "assets/zoho-po.webp" },
-  { group: "zoho", title: "Inventory adjustments", text: "Quantity corrections, warehouse adjustments and value movements.", shot: "assets/zoho-adjustments.webp" },
-  { group: "zoho", title: "Invoice creation", text: "Customer, payment terms, items, taxes, shipping and invoice preparation.", shot: "assets/zoho-invoice.webp" },
-  { group: "zoho", title: "Profit and loss", text: "Period-based income and expense reporting with account detail.", shot: "assets/zoho-pnl.webp" }
+  { group: "zoho", title: "Financial dashboard", text: "Cash flow, receivables, payables, income and operating-expense reporting.", shot: "assets/zoho-dashboard-hidden.webp" },
+  { group: "zoho", title: "Inventory items", text: "Warehouse inventory, stock status, pricing and reorder visibility.", shot: "assets/zoho-inventory-hidden.webp" },
+  { group: "zoho", title: "Expense management", text: "Expense tracking across operating accounts and cost categories.", shot: "assets/zoho-expenses-hidden.webp" },
+  { group: "zoho", title: "Payments received", text: "Customer payments, invoice application, references and unused balances.", shot: "assets/zoho-payments-hidden.webp" },
+  { group: "zoho", title: "A/R aging", text: "Current and overdue balances organized for receivables monitoring.", shot: "assets/zoho-ar-aging-hidden.webp" },
+  { group: "zoho", title: "Bank reconciliation", text: "Statement-to-book matching with categorized and unmatched transactions.", shot: "assets/zoho-bankrec-hidden.webp" },
+  { group: "zoho", title: "Purchase orders", text: "Supplier orders, delivery dates, open commitments and billed values.", shot: "assets/zoho-po-hidden.webp" },
+  { group: "zoho", title: "Inventory adjustments", text: "Quantity corrections, warehouse adjustments and value movements.", shot: "assets/zoho-adjustments-hidden.webp" },
+  { group: "zoho", title: "Invoice creation", text: "Customer, payment terms, items, taxes, shipping and invoice preparation.", shot: "assets/zoho-invoice-hidden.webp" },
+  { group: "zoho", title: "Profit and loss", text: "Period-based income and expense reporting with account detail.", shot: "assets/zoho-pnl-hidden.webp" }
 ];
 
 // Every system-to-system connection. two: data moves both ways. c: case study id.
