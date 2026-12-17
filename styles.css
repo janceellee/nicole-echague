@@ -103,7 +103,7 @@ section.band { padding-block: clamp(64px, 9vw, 120px); position: relative; }
   .nav.open { display: flex; }
   .nav a { padding: 12px 14px; }
   .menu-btn { display: grid; }
-  .header-actions .btn { display: none; }
+  .header-actions .btn { padding: 10px 16px; font-size: .86rem; }
 }
 
 /* Side dot rail (home) */
@@ -546,3 +546,28 @@ a.tile { text-decoration: none; color: inherit; }
 /* Bigger click area for the side section dots, same look */
 .dot-rail a::before { content: ""; position: absolute; inset: -8px; }
 .dot-rail { gap: 16px; }
+
+/* Home: the offer first */
+.pitch { font: 800 clamp(2.1rem, 4.6vw, 3.9rem)/1.06 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.hero-note { font-size: .82rem; }
+.pipeline.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cta.cta-start { display: block; }
+@media (max-width: 760px) {
+  .pipeline.three { grid-template-columns: 1fr; }
+  #problems .grid-3 { gap: 12px; }
+  #problems .card { padding: 18px 20px; }
+  .hero-grid { gap: 28px; }
+  .stats { margin-top: 32px; }
+}
+#remote .clocks { flex-direction: row; flex-wrap: nowrap; }
+@media (max-width: 760px) { main[data-page="home"] .band { scroll-margin-top: 48px; } }
+@media (max-width: 760px) {
+  /* Phones get the short version: the live demo and finance list have their own pages */
+  main[data-page="home"] #integrations, main[data-page="home"] #finance .remote-points, main[data-page="home"] #remote .mono { display: none; }
+  main[data-page="home"] .band { padding-block: 34px; }
+  main[data-page="home"] .section-head { margin-bottom: 24px; }
+  main[data-page="home"] .fan .site-card:nth-child(3) { display: none; }
+  #remote .remote-points { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #remote .remote-points .card { padding: 16px; }
+  #remote .clock-face { width: 84px; height: 84px; }
+}
