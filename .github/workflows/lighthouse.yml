@@ -1,0 +1,29 @@
+name: Speed and search check
+# Runs after each publish and every Monday. A failed run emails the repository owner.
+on:
+  page_build:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lighthouse (${{ matrix.device }})
+        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # v13
+        with:
+          urls: |
+            https://janceellee.github.io/nicole-echague/
+            https://janceellee.github.io/nicole-echague/websites.html
+            https://janceellee.github.io/nicole-echague/case-belkin-membership.html
+          runs: 3
+          configPath: .github/lighthouse/${{ matrix.device }}.json
+          uploadArtifacts: true
+          artifactName: lighthouse-${{ matrix.device }}
